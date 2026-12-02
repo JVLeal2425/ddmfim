@@ -1,113 +1,73 @@
 import * as SQLite from 'expo-sqlite';
+const DB_NAME = 'catalogo.db';
+export async function setupDatabase() {
+    const db = await SQLite.openDatabaseAsync(DB_NAME);
+    await db.execAsync(`
+        CREATE TABLE IF NOT EXISTS usuarios (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            senha TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS albuns (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            ano INTEGER,
+            genero TEXT,
+            imagem TEXT,
+            usuario_id INTEGER NOT NULL,
+            FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+        );
+    `);
 
-const DB_NAME = 'meubanco.db';
-
-export interface Projeto {
-  id: number;
-  nome: string;
-  imagem: string | null;
+    return db;
 }
-
-export interface Album {
-  id: number;
-  nome: string;
-  imagem?: string | null;
-  projeto_id: number;
-}
-
-
-export async function setupDatabase(): Promise<SQLite.SQLiteDatabase> {
-  const db = await SQLite.openDatabaseAsync(DB_NAME);
-
-
-  await db.execAsync(` 
-    CREATE TABLE IF NOT EXISTS projetos (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      nome TEXT NOT NULL,
-      imagem TEXT 
-    );
-
-    CREATE TABLE IF NOT EXISTS albuns (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      nome TEXT NOT NULL,
-      imagem TEXT,
-      projeto_id INTEGER REFERENCES projetos(id)
-    );
-  `);
-
-  const colunasProjetos = await db.getAllAsync<{ name: string }>(
-    'PRAGMA table_info(projetos)'
-  );
-  if (!colunasProjetos.some((coluna) =>
-    coluna.name === 'imagem')) {
-    await db.execAsync('ALTER TABLE projetos ADD COLUMN imagem TEXT');
-  }
-  const colunas = await db.getAllAsync<{ name: string }>(
-    'PRAGMA table_info(albuns)'
-  );
-  if (!colunas.some((coluna) =>
-    coluna.name === 'projetos_id')) {
-    await db.execAsync('ALTER TABLE albuns ADD COLUMN projetos_ id INTEGER');
-  }
-
-
-  return db;
-}
-
-export const projetoService = {
-  async create(db: SQLite.SQLiteDatabase, nome: string) {
-    return db.runAsync(
-      'INSERT INTO projetos (nome, imagem) VALUES(?, ?)',
-      [nome, null]
-    );
-  },
-
-  async getAll(db: SQLite.SQLiteDatabase): Promise<Projeto[]> {
-    return db.getAllAsync<Projeto>(
-      'SELECT * FROM projetos ORDER BY id DESC'
-    );
-  },
-  async update(
-    db: SQLite.SQLiteDatabase,
-    id: number,
-    nome: string,
-    imagem: string | null
-  ) {
-    return db.runAsync(
-      'UPDATE projetos SET nome = ?, imagem = ?, WHERE id = ?', [nome, id, imagem]
-    );
-  },
-
-  async countAlbuns(db: SQLite.SQLiteDatabase, projetoId: number): Promise<number> {
-    const resultado = await db.getFirstAsync<{ total: number }>(
-      'SELECT COUNT(*) AS total FROM albuns WHERE projeto_id = ?',
-      [projetoId]
-    );
-    return resultado?.total ?? 0;
-  },
-  async delete(db: SQLite.SQLiteDatabase, id: number) {
-    return db.runAsync('DELETE FROM projetos WHERE id = ?', [id]);
-  }
+export const albumService = {
+    // Cadastrar álbum
+    async create(db, nome, ano, genero, imagem, usuarioId) {
+        return db.runAsync(
+            'INSERT INTO albuns (nome, ano, genero, imagem, usuario_id) VALUES (?, ?, ?, ?, ?)',
+            [nome, ano, genero, imagem, usuarioId]
+        );
+    },
+    // Listar álbuns
+    async getAll(db, usuarioId) {
+        return db.getAllAsync(
+            'SELECT * FROM albuns WHERE usuario_id = ? ORDER BY id DESC',
+            [usuarioId]
+        );
+    },
+    // Editar álbum
+    async update(db, id, nome, ano, genero, imagem, usuarioId) {
+        return db.runAsync(
+            'UPDATE albuns SET nome = ?, ano = ?, genero = ?, imagem = ? WHERE id = ? AND usuario_id = ?',
+            [nome, ano, genero, imagem, id, usuarioId]
+        );
+    },
+    // Excluir álbum
+    async delete(db, id, usuarioId) {
+        return db.runAsync(
+            'DELETE FROM albuns WHERE id = ? AND usuario_id = ?',
+            [id, usuarioId]
+        );
+    }
 };
+export const usuarioService = {
 
-export const dbService = {
+    // Cadastrar usuário
+    async create(db, nome, email, senha) {
+        return db.runAsync(
+            'INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)',
+            [nome, email, senha]
+        );
+    },
 
-  async create(db: SQLite.SQLiteDatabase, nome: string, imagem: string | null, projetoId?: number | null) {
-    return db.runAsync('INSERT INTO albuns (nome, imagem, projeto_id) VALUES (?, ?, ?)', [nome, imagem, projetoId ?? null]);
-  },
+    // Realizar login
+    async login(db, email, senha) {
+        return db.getFirstAsync(
+            'SELECT * FROM usuarios WHERE email = ? AND senha = ?',
+            [email, senha]
+        );
+    }
 
-
-  async getAll(db: SQLite.SQLiteDatabase): Promise<Album[]> {
-    return db.getAllAsync<Album>('SELECT * FROM tarefas ORDER BY id DESC');
-  },
-
-
-  async update(db: SQLite.SQLiteDatabase, id: number, novoNome: string, novaImagem: string | null) {
-    return db.runAsync('UPDATE albuns SET nome = ?, imagem = ? WHERE id = ?', [novoNome, novaImagem, id]);
-  },
-
-
-  async delete(db: SQLite.SQLiteDatabase, id: number) {
-    return db.runAsync('DELETE FROM albuns WHERE id = ?', [id]);
-  },
 };

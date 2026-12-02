@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { StyleSheet, Text, View, TextInput, TouchableOpacity, FlatList, Alert, Image } from 'react-native';
 import * as SQLite from 'expo-sqlite';
 import * as ImagePicker from 'expo-image-picker';
-import { setupDatabase, dbService, Album } from '../data/database';
+import { setupDatabase, albumService, usuarioService } from '../data/database';
 
 export default function Albuns() {
   const [banco, setBanco] = useState<SQLite.SQLiteDatabase | null>(null);
