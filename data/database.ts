@@ -27,7 +27,7 @@ export async function setupDatabase(): Promise<SQLite.SQLiteDatabase> {
       imagem TEXT 
     );
 
-    CREATE TABLE IF NOT EXISTS tarefas (
+    CREATE TABLE IF NOT EXISTS albuns (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       nome TEXT NOT NULL,
       imagem TEXT,
@@ -43,11 +43,11 @@ export async function setupDatabase(): Promise<SQLite.SQLiteDatabase> {
     await db.execAsync('ALTER TABLE projetos ADD COLUMN imagem TEXT');
   }
   const colunas = await db.getAllAsync<{ name: string }>(
-    'PRAGMA table_info(tarefas)'
+    'PRAGMA table_info(albuns)'
   );
   if (!colunas.some((coluna) =>
     coluna.name === 'projetos_id')) {
-    await db.execAsync('ALTER TABLE tarefas ADD COLUMN projetos_ id INTEGER');
+    await db.execAsync('ALTER TABLE albuns ADD COLUMN projetos_ id INTEGER');
   }
 
 
@@ -80,7 +80,7 @@ export const projetoService = {
 
   async countAlbuns(db: SQLite.SQLiteDatabase, projetoId: number): Promise<number> {
     const resultado = await db.getFirstAsync<{ total: number }>(
-      'SELECT COUNT(*) AS total FROM tarefas WHERE projeto_id = ?',
+      'SELECT COUNT(*) AS total FROM albuns WHERE projeto_id = ?',
       [projetoId]
     );
     return resultado?.total ?? 0;

@@ -38,11 +38,11 @@ export default function Albuns() {
         const albumAtual = listaAlbum.find(t => t.id === idEditando);
 
         // Usa a nova imagem (se houver), senão mantém a antiga
-        const imagemParaSalvar = imagemPreviewEdicao !== undefined
-          ? imagemPreviewEdicao
-          : (albumAtual?.imagem || null);
+       // const imagemParaSalvar = imagemPreviewEdicao !== undefined
+           // ? imagemPreviewEdicao
+          // : (albumAtual?.imagem || null);
 
-        await dbService.update(banco, idEditando, album, imagemParaSalvar);
+        await dbService.update(banco, idEditando, album, albumAtual?.imagem || null);
         setIdEditando(null);
       } else {
         if (idEditando) {
@@ -52,7 +52,7 @@ export default function Albuns() {
           setIdEditando(null);
         } else {
 
-          await dbService.create(banco, album, imagemPreviewEdicao || null);
+          await dbService.create(banco, album, null);
         }
 
         setAlbum('');
