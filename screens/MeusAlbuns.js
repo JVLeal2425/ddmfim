@@ -209,7 +209,7 @@ export default function SeusAlbuns({ navigation, db, usuario }) {
                 style={styles.botaoEditar}
                 onPress={() => editarAlbum(item)}
             >
-                <Text style={styles.textoBotao}>
+                <Text style={styles.textoBotaoEditar}>
                     Editar álbum
                 </Text>
             </TouchableOpacity>
@@ -229,6 +229,8 @@ export default function SeusAlbuns({ navigation, db, usuario }) {
     return (
 
             <FlatList
+                style={styles.container}
+                contentContainerStyle={styles.conteudoLista}
                 data={albuns}
                 renderItem={criaItem}
                 keyExtractor={item => item.id.toString()}
@@ -254,6 +256,7 @@ export default function SeusAlbuns({ navigation, db, usuario }) {
                         <TextInput
                             style={styles.input}
                             placeholder="Nome do álbum"
+                            placeholderTextColor="#8D6E63"
                             keyboardType="default"
                             value={nome}
                             onChangeText={setNome}
@@ -262,6 +265,7 @@ export default function SeusAlbuns({ navigation, db, usuario }) {
                         <TextInput
                             style={styles.input}
                             placeholder="Ano do lançamento"
+                            placeholderTextColor="#8D6E63"
                             keyboardType="number-pad"
                             maxLength={4}
                             value={ano}
@@ -271,6 +275,7 @@ export default function SeusAlbuns({ navigation, db, usuario }) {
                         <TextInput
                             style={styles.input}
                             placeholder="Gênero"
+                            placeholderTextColor="#8D6E63"
                             keyboardType="default"
                             value={genero}
                             onChangeText={setGenero}
@@ -321,70 +326,83 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         padding: 20,
-        backgroundColor: '#f5f5f5',
+        backgroundColor: '#F5EFE6',
+    },
+
+    conteudoLista: {
+        paddingBottom: 40,
     },
 
     titulo: {
-        fontSize: 30,
+        fontSize: 32,
         fontWeight: '900',
-        color: '#673ab7',
-        marginBottom: 10,
+        color: '#3E2723',
+        marginBottom: 8,
         textAlign: 'center',
-        letterSpacing: -0.5,
+        letterSpacing: 0.5,
     },
 
     texto: {
         fontSize: 15,
-        color: '#555555',
+        color: '#6D4C41',
         textAlign: 'center',
-        marginBottom: 18,
+        marginBottom: 14,
+        fontStyle: 'italic',
     },
 
     listaItem: {
-        backgroundColor: '#d8e4ed',
+        backgroundColor: '#FDFBF7',
         marginBottom: 16,
         padding: 20,
-        borderTopLeftRadius: 22,
-        borderBottomRightRadius: 22,
-        borderTopRightRadius: 8,
-        borderBottomLeftRadius: 8,
+        borderTopLeftRadius: 18,
+        borderBottomRightRadius: 18,
+        borderTopRightRadius: 6,
+        borderBottomLeftRadius: 6,
+        borderWidth: 1,
+        borderColor: '#C8B6A6',
         borderLeftWidth: 6,
-        borderLeftColor: '#673ab7',
+        borderLeftColor: '#3E2723',
+        shadowColor: '#2B1B17',
+        shadowOffset: { width: 0, height: 3 },
+        shadowOpacity: 0.15,
+        shadowRadius: 4,
         elevation: 3,
     },
 
     textoForte: {
         fontWeight: '800',
         fontSize: 15,
-        color: '#673ab7',
+        color: '#795548',
         marginBottom: 4,
     },
 
     textoNormal: {
-        fontWeight: '600',
-        color: '#222222',
+        fontWeight: '700',
+        color: '#3E2723',
     },
 
     input: {
-        backgroundColor: '#ffffff',
+        backgroundColor: '#FDFBF7',
         paddingHorizontal: 18,
         paddingVertical: 14,
-        borderRadius: 16,
+        borderRadius: 12,
         marginBottom: 10,
-        borderWidth: 2,
-        borderColor: '#d8e4ed',
+        borderWidth: 1.5,
+        borderColor: '#C8B6A6',
         fontSize: 15,
-        color: '#222222',
+        color: '#3E2723',
     },
 
     botao: {
-        backgroundColor: '#673ab7',
+        backgroundColor: '#3E2723',
         paddingVertical: 16,
-        borderRadius: 30,
+        borderRadius: 12,
         alignItems: 'center',
         marginTop: 6,
         marginBottom: 16,
-        shadowColor: '#673ab7',
+        borderWidth: 1.5,
+        borderColor: '#C89D66',
+        shadowColor: '#2B1B17',
         shadowOffset: {
             width: 0,
             height: 4
@@ -395,42 +413,56 @@ const styles = StyleSheet.create({
     },
 
     textoBotao: {
-        color: '#ffffff',
+        color: '#F5EFE6',
         fontSize: 14,
         fontWeight: '800',
-        letterSpacing: 0.6,
+        letterSpacing: 1,
         textTransform: 'uppercase',
     },
 
     botaoEditar: {
-        backgroundColor: '#6aaff0',
+        backgroundColor: '#C89D66',
         paddingVertical: 12,
-        borderRadius: 25,
+        borderRadius: 10,
         alignItems: 'center',
         marginTop: 12,
+        borderWidth: 1,
+        borderColor: '#A17A47',
+    },
+
+    textoBotaoEditar: {
+        color: '#3E2723',
+        fontSize: 14,
+        fontWeight: '800',
+        letterSpacing: 1,
+        textTransform: 'uppercase',
     },
 
     botaoExcluir: {
-        backgroundColor: '#d9534f',
+        backgroundColor: '#8D3B24',
         paddingVertical: 12,
-        borderRadius: 25,
+        borderRadius: 10,
         alignItems: 'center',
         marginTop: 8,
+        borderWidth: 1,
+        borderColor: '#6D2B18',
     },
 
     botaoCancelar: {
-        backgroundColor: '#777777',
+        backgroundColor: '#795548',
         paddingVertical: 14,
-        borderRadius: 30,
+        borderRadius: 12,
         alignItems: 'center',
         marginBottom: 18,
+        borderWidth: 1.5,
+        borderColor: '#A1887F',
     },
 
     botaoSair: {
-        backgroundColor: '#555555',
+        backgroundColor: '#795548',
         paddingVertical: 10,
         paddingHorizontal: 18,
-        borderRadius: 25,
+        borderRadius: 10,
         alignItems: 'center',
         marginBottom: 16,
     },

@@ -1,10 +1,8 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
-
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 
 export default function Home({ navigation }) {
 
-  function sair() {
-
+    function sair() {
         navigation.getParent()?.reset({
             index: 0,
             routes: [{ name: 'Login' }]
@@ -41,13 +39,13 @@ export default function Home({ navigation }) {
             </TouchableOpacity>
 
             <TouchableOpacity
-                            style={styles.botao}
-                            onPress={sair}
-                        >
-                            <Text style={styles.textoBotao}>
-                                Sair de sua conta
-                            </Text>
-                        </TouchableOpacity>
+                style={[styles.botao, styles.botaoSair]}
+                onPress={sair}
+            >
+                <Text style={styles.textoBotao}>
+                    Sair de sua conta
+                </Text>
+            </TouchableOpacity>
 
         </View>
     );
@@ -59,7 +57,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         padding: 28,
-        backgroundColor: '#F5F0FF',
+        backgroundColor: '#F5EFE6',
     },
 
     imagem: {
@@ -69,52 +67,61 @@ const styles = StyleSheet.create({
     },
 
     titulo: {
-        fontSize: 38,
+        fontSize: 36,
         fontWeight: '900',
-        color: '#6D28D9',
+        color: '#3E2723',
         textAlign: 'center',
         marginBottom: 16,
-        letterSpacing: -1,
+        letterSpacing: 0.5,
     },
 
     texto: {
         fontSize: 16,
-        color: '#675579',
-        backgroundColor: '#FFFFFF',
+        color: '#6D4C41',
+        backgroundColor: '#FDFBF7',
         paddingVertical: 18,
         paddingHorizontal: 24,
-        borderRadius: 16,
+        borderRadius: 12,
         textAlign: 'center',
         lineHeight: 24,
-        marginBottom: 40,
+        marginBottom: 36,
         overflow: 'hidden',
-        borderWidth: 1,
-        borderColor: '#DDD0F5',
+        borderWidth: 1.5,
+        borderColor: '#C8B6A6',
         width: '100%',
+        fontStyle: 'italic',
     },
 
     botao: {
-        backgroundColor: '#8B5CF6',
+        backgroundColor: '#3E2723',
         width: '100%',
         paddingVertical: 18,
-        borderRadius: 16,
+        borderRadius: 12,
         alignItems: 'center',
         marginBottom: 16,
-        shadowColor: '#8B5CF6',
+        borderWidth: 1.5,
+        borderColor: '#C89D66',
+        shadowColor: '#2B1B17',
         shadowOffset: {
             width: 0,
             height: 4,
         },
-        shadowOpacity: 0.15,
-        shadowRadius: 10,
-        elevation: 6,
+        shadowOpacity: 0.25,
+        shadowRadius: 6,
+        elevation: 4,
+    },
+
+    botaoSair: {
+        backgroundColor: '#795548',
+        borderColor: '#A1887F',
+        marginTop: 8,
     },
 
     textoBotao: {
-        color: '#FFFFFF',
+        color: '#F5EFE6',
         fontSize: 16,
         fontWeight: '800',
-        letterSpacing: 1,
+        letterSpacing: 1.2,
         textTransform: 'uppercase',
     },
 });
